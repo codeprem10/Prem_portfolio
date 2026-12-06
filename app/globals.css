@@ -1,0 +1,105 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/archivo/wdth-italic.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #ffffff;
+  --lilac: #f4f0ff;
+  --ink: #17141f;
+  --muted: #5e5875;
+  --violet: #6b3ff5;
+  --orange: #ff5b14;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  font-variation-settings: "wdth" 100;
+  /* Engineering paper: violet grid, fine every 24px, heavier every 120px */
+  background-image:
+    linear-gradient(rgba(107, 63, 245, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107, 63, 245, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(107, 63, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107, 63, 245, 0.045) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--violet); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+  .display {
+    font-variation-settings: "wdth" 125;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.88;
+  }
+  .heading {
+    font-variation-settings: "wdth" 115;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  }
+  /* Orange markup: the pentester's notes on the builder's drawing */
+  .note {
+    font-variation-settings: "wdth" 62;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--orange);
+    letter-spacing: 0.01em;
+  }
+  .prose-measure { max-width: 62ch; }
+  .rule { border-color: rgba(23, 20, 31, 0.14); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.35rem;
+    font-weight: 600;
+    font-variation-settings: "wdth" 110;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary { background: var(--orange); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .btn-primary:hover { box-shadow: 4px 4px 0 var(--violet); }
+  .btn-ghost { border: 1.5px solid var(--ink); color: var(--ink); background: var(--paper); }
+  .btn-ghost:hover { border-color: var(--violet); color: var(--violet); }
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: var(--violet);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+  }
+  .link-underline:hover { color: var(--violet); }
+  .chip {
+    font-size: 0.82rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(107, 63, 245, 0.35);
+    color: var(--violet);
+    background: rgba(107, 63, 245, 0.06);
+  }
+}
+
+/* Portrait: shown as the original photo, no filters */
+.cyanotype { position: relative; background: var(--lilac); }
+
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
